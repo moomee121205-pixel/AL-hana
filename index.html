@@ -244,7 +244,7 @@
   <input
     type="text"
     id="customer-name"
-    placeholder="الاسم (اختياري)"
+    placeholder="الاسم "
     style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid #333; background:#222; color:#fff; font-size:0.88rem;"
   />
   <input
@@ -266,17 +266,59 @@
         <span style="color:var(--gold);" id="cart-total">0 ج</span>
       </div>
       <div class="drawer-actions">
-        <button type="button" class="btn" style="width:100%;" onclick="sendWhatsAppOrder()">إرسال قائمة السلة على واتساب</button>
+        <button type="button" class="btn" style="width:100%;" onclick="sendWhatsAppOrder()">إرسال قائمة طلبي على واتساب</button>
         <button type="button" class="btn btn-ghost" style="width:100%; padding:7px 14px; font-size:0.85rem;" onclick="clearCart()">تفريغ السلة</button>
       </div>
     </div>
   </aside>
 
   <script>
-    const WHATSAPP_NUMBER = "201037930999";
-    const CART_STORAGE_KEY = "alhana_cart_v1";
-    const NOTE_STORAGE_KEY = "alhana_note_v1";
+const CUSTOMER_STORAGE_KEY = "alhana_customer_v1";
 
+const nameEl = document.getElementById("customer-name");
+const addressEl = document.getElementById("customer-address");
+const phoneEl = document.getElementById("customer-phone");
+
+function loadCustomerInfo() {
+  try {
+    const raw = localStorage.getItem(CUSTOMER_STORAGE_KEY);
+    const data = raw ? JSON.parse(raw) : {};
+    if (data.name) nameEl.value = data.name;
+    if (data.address) addressEl.value = data.address;
+    if (data.phone) phoneEl.value = data.phone;
+  } catch (e) {}
+}
+
+function saveCustomerInfo() {
+  try {
+    localStorage.setItem(CUSTOMER_STORAGE_KEY, JSON.stringify({
+      name: nameEl.value,
+      address: addressEl.value,
+      phone: phoneEl.value
+    }));
+  } catch (e) {}
+}
+
+loadCustomerInfo();
+[nameEl, addressEl, phoneEl].forEach(el => el.addEventListener("input", saveCustomerInfo));
+
+function sendWhatsAppOrder() {
+  if (!cart.length) return alert("السلة فارغة! أضف أصنافًا أولًا.");
+
+  const name = nameEl.value.trim();
+  const address = addressEl.value.trim();
+  const phone = phoneEl.value.trim();
+
+  const lines = cart.map((x, idx) => `${idx + 1}. ${x.name} × ${x.qty} = ${x.price * x.qty} ج`);
+  const total = cart.reduce((sum, x) => sum + x.price * x.qty, 0);
+
+  let text = `طلب جديد - جزارة ومشويات الهنا\n------------------------\n${lines.join("\n")}\n------------------------\nالإجمالي: ${total} ج`;
+  if (name) text += `\nالاسم: ${name}`;
+  if (address) text += `\nالعنوان: ${address}`;
+  if (phone) text += `\nرقم التليفون: ${phone}`;
+
+  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+}   
     const MENU = {
       "ركن الجزارة": [
         { name: "لحم بقري بلدي", price: 540 },
