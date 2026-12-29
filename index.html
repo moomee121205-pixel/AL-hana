@@ -9,8 +9,8 @@
   <meta property="og:locale" content="ar_AR" />
   <meta property="og:title" content="جزارة ومشويات الهنا | لحوم بلدي ومشويات على الفحم" />
   <meta property="og:description" content="اطلب أونلاين عبر واتساب من المعمورة الشاطئ - السوق القديم بجوار الشهر العقاري. 01037930999 | 035479936" />
-  <meta property="og:url" content="https://moomee121205-pixel.github.io/ALHANA_WEB/" />
-  <meta property="og:image" content="https://moomee121205-pixel.github.io/ALHANA_WEB/og-image.jpg" />
+  <meta property="og:url" content="https://moomee121205-pixel.github.io/AL-hana/" />
+  <meta property="og:image" content="https://moomee121205-pixel.github.io/AL-hana/og-image.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
 
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -124,23 +124,20 @@
     .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
     .price { color: var(--gold); font-weight: 800; font-size: 1.05rem; }
 
-   /* في CSS: خلي الخلفية لا تمنع الضغط على المنيو إلا لو حابب تقفل بضغطة خارجية */
-.drawer-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(0, 0, 0, 0.35);
-  z-index: 250;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s;
-}
-.drawer-backdrop.open {
-  opacity: 1;
-  pointer-events: auto;
-}
-    
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.35);
+      z-index: 250;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+    }
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
 
-    /* سلة الطلبات */
     .drawer {
       position: fixed;
       top: 0;
@@ -218,16 +215,17 @@
     <div class="tabs" id="tabs"></div>
     <div class="menu-grid" id="menu-grid"></div>
   </section>
- <section class="container" id="contact" style="text-align:center;">
-  <h2 class="section-title">تواصل معنا</h2>
-  <p style="margin-bottom:6px;">العنوان: المعمورة الشاطئ - السوق القديم - بجوار الشهر العقاري</p>
-  <p style="margin-bottom:16px; color:var(--gold);">للتواصل والطلبات: 01037930999 | 035479936</p>
-  <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
-    <a class="btn" target="_blank" rel="noopener" href="https://wa.me/201037930999">راسلنا على واتساب</a>
-    <a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/share/1CvDdTCoLu/">صفحه الفيسبوك</a>
-    <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://maps.app.goo.gl/NrbwuC32XDC4Kca56">الموقع على الخريطة</a>
-  </div>
-</section>
+
+  <section class="container" id="contact" style="text-align:center;">
+    <h2 class="section-title">تواصل معنا</h2>
+    <p style="margin-bottom:6px;">العنوان: المعمورة الشاطئ - السوق القديم - بجوار الشهر العقاري</p>
+    <p style="margin-bottom:16px; color:var(--gold);">للتواصل والطلبات: 01037930999 | 035479936</p>
+    <div style="display:flex; gap:10px; justify-content:center; flex-wrap:wrap;">
+      <a class="btn" target="_blank" rel="noopener" href="https://wa.me/201037930999">راسلنا على واتساب</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://www.facebook.com/share/1CvDdTCoLu/">صفحه الفيسبوك</a>
+      <a class="btn btn-ghost" target="_blank" rel="noopener" href="https://maps.app.goo.gl/NrbwuC32XDC4Kca56">الموقع على الخريطة</a>
+    </div>
+  </section>
 
   <footer>جميع الحقوق محفوظة © 2026 - جزارة ومشويات الهنا</footer>
 
@@ -240,26 +238,28 @@
     </div>
 
     <div class="drawer-items" id="cart-items"></div>
-<div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
-  <input
-    type="text"
-    id="customer-name"
-    placeholder="الاسم "
-    style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid #333; background:#222; color:#fff; font-size:0.88rem;"
-  />
-  <input
-    type="text"
-    id="customer-address"
-    placeholder="العنوان بالتفصيل"
-    style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid #333; background:#222; color:#fff; font-size:0.88rem;"
-  />
-  <input
-    type="tel"
-    id="customer-phone"
-    placeholder="رقم التليفون"
-    style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid #333; background:#222; color:#fff; font-size:0.88rem;"
-  />
-</div>
+
+    <div style="border-top:1px solid #333; padding-top:12px;">
+      <div style="display:flex; flex-direction:column; gap:8px; margin-bottom:10px;">
+        <input
+          type="text"
+          id="customer-name"
+          placeholder="الاسم"
+          style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid #333; background:#222; color:#fff; font-size:0.88rem;"
+        />
+        <input
+          type="text"
+          id="customer-address"
+          placeholder="العنوان بالتفصيل"
+          style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid #333; background:#222; color:#fff; font-size:0.88rem;"
+        />
+        <input
+          type="tel"
+          id="customer-phone"
+          placeholder="رقم التليفون"
+          style="width:100%; padding:8px 10px; border-radius:8px; border:1px solid #333; background:#222; color:#fff; font-size:0.88rem;"
+        />
+      </div>
 
       <div style="display:flex; justify-content:space-between; font-weight:800; margin-bottom:12px;">
         <span>الإجمالي:</span>
@@ -273,52 +273,10 @@
   </aside>
 
   <script>
-const CUSTOMER_STORAGE_KEY = "alhana_customer_v1";
+    const WHATSAPP_NUMBER = "201037930999";
+    const CART_STORAGE_KEY = "alhana_cart_v1";
+    const CUSTOMER_STORAGE_KEY = "alhana_customer_v1";
 
-const nameEl = document.getElementById("customer-name");
-const addressEl = document.getElementById("customer-address");
-const phoneEl = document.getElementById("customer-phone");
-
-function loadCustomerInfo() {
-  try {
-    const raw = localStorage.getItem(CUSTOMER_STORAGE_KEY);
-    const data = raw ? JSON.parse(raw) : {};
-    if (data.name) nameEl.value = data.name;
-    if (data.address) addressEl.value = data.address;
-    if (data.phone) phoneEl.value = data.phone;
-  } catch (e) {}
-}
-
-function saveCustomerInfo() {
-  try {
-    localStorage.setItem(CUSTOMER_STORAGE_KEY, JSON.stringify({
-      name: nameEl.value,
-      address: addressEl.value,
-      phone: phoneEl.value
-    }));
-  } catch (e) {}
-}
-
-loadCustomerInfo();
-[nameEl, addressEl, phoneEl].forEach(el => el.addEventListener("input", saveCustomerInfo));
-
-function sendWhatsAppOrder() {
-  if (!cart.length) return alert("السلة فارغة! أضف أصنافًا أولًا.");
-
-  const name = nameEl.value.trim();
-  const address = addressEl.value.trim();
-  const phone = phoneEl.value.trim();
-
-  const lines = cart.map((x, idx) => `${idx + 1}. ${x.name} × ${x.qty} = ${x.price * x.qty} ج`);
-  const total = cart.reduce((sum, x) => sum + x.price * x.qty, 0);
-
-  let text = `طلب جديد - جزارة ومشويات الهنا\n------------------------\n${lines.join("\n")}\n------------------------\nالإجمالي: ${total} ج`;
-  if (name) text += `\nالاسم: ${name}`;
-  if (address) text += `\nالعنوان: ${address}`;
-  if (phone) text += `\nرقم التليفون: ${phone}`;
-
-  window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
-}   
     const MENU = {
       "ركن الجزارة": [
         { name: "لحم بقري بلدي", price: 540 },
@@ -356,11 +314,7 @@ function sendWhatsAppOrder() {
         { name: "رول ستيك", price: 700 },
         { name: "هريسه", price: 700 },
         { name: "رول طرب", price: 700 },
-        { name: "كبده شيش", price: 750 },
-        
-    
-        
-        
+        { name: "كبده شيش", price: 750 }
       ],
       "ركن الطواجن": [
         { name: "طاجن موزه (نص ك)", price: 450 },
@@ -440,10 +394,11 @@ function sendWhatsAppOrder() {
     const gridEl = document.getElementById("menu-grid");
     const drawerEl = document.getElementById("drawer");
     const backdropEl = document.getElementById("drawer-backdrop");
-    const noteEl = document.getElementById("customer-note");
+    const nameEl = document.getElementById("customer-name");
+    const addressEl = document.getElementById("customer-address");
+    const phoneEl = document.getElementById("customer-phone");
     const categories = Object.keys(MENU);
 
-    // تحميل السلة والملاحظات من localStorage
     function loadCart() {
       try {
         const raw = localStorage.getItem(CART_STORAGE_KEY);
@@ -457,22 +412,34 @@ function sendWhatsAppOrder() {
     function saveCart() {
       try {
         localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
-      } catch (e) {
-        // تجاهل الخطأ في حالة عدم توفر التخزين
-      }
+      } catch (e) {}
     }
 
     const cart = loadCart();
 
-    try {
-      const savedNote = localStorage.getItem(NOTE_STORAGE_KEY);
-      if (savedNote) noteEl.value = savedNote;
-    } catch (e) {}
-
-    noteEl.addEventListener("input", () => {
+    function loadCustomerInfo() {
       try {
-        localStorage.setItem(NOTE_STORAGE_KEY, noteEl.value);
+        const raw = localStorage.getItem(CUSTOMER_STORAGE_KEY);
+        const data = raw ? JSON.parse(raw) : {};
+        if (nameEl && data.name) nameEl.value = data.name;
+        if (addressEl && data.address) addressEl.value = data.address;
+        if (phoneEl && data.phone) phoneEl.value = data.phone;
       } catch (e) {}
+    }
+
+    function saveCustomerInfo() {
+      try {
+        localStorage.setItem(CUSTOMER_STORAGE_KEY, JSON.stringify({
+          name: nameEl ? nameEl.value : "",
+          address: addressEl ? addressEl.value : "",
+          phone: phoneEl ? phoneEl.value : ""
+        }));
+      } catch (e) {}
+    }
+
+    loadCustomerInfo();
+    [nameEl, addressEl, phoneEl].forEach(el => {
+      if (el) el.addEventListener("input", saveCustomerInfo);
     });
 
     function openCart() {
@@ -578,12 +545,18 @@ function sendWhatsAppOrder() {
 
     function sendWhatsAppOrder() {
       if (!cart.length) return alert("السلة فارغة! أضف أصنافًا أولًا.");
-      const note = noteEl.value.trim();
+
+      const name = nameEl ? nameEl.value.trim() : "";
+      const address = addressEl ? addressEl.value.trim() : "";
+      const phone = phoneEl ? phoneEl.value.trim() : "";
+
       const lines = cart.map((x, idx) => `${idx + 1}. ${x.name} × ${x.qty} = ${x.price * x.qty} ج`);
       const total = cart.reduce((sum, x) => sum + x.price * x.qty, 0);
 
       let text = `طلب جديد - جزارة ومشويات الهنا\n------------------------\n${lines.join("\n")}\n------------------------\nالإجمالي: ${total} ج`;
-      if (note) text += `\nملاحظات / العنوان: ${note}`;
+      if (name) text += `\nالاسم: ${name}`;
+      if (address) text += `\nالعنوان: ${address}`;
+      if (phone) text += `\nرقم التليفون: ${phone}`;
 
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
     }
@@ -639,11 +612,11 @@ function sendWhatsAppOrder() {
       tabsEl.appendChild(btn);
     });
 
-    // إغلاق الدرج بزر Escape
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") closeCart();
     });
-MENU["ركن المشويات"].sort((a, b) => a.price - b.price);
+
+    MENU["ركن المشويات"].sort((a, b) => a.price - b.price);
     renderMenu(categories[0]);
     updateCart();
   </script>
